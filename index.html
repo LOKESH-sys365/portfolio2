@@ -399,6 +399,14 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 .gh-msg{margin:0;padding:34px 0;text-align:center;color:var(--mut)}
 .gh-load .gh-grid{opacity:.4}
 @media(max-width:760px){.gh-card{padding:18px}.gh-stats b{font-size:22px}}
+
+ /* ending figure */
+#ending{padding:24px 0 8px}
+.endfig{display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap;max-width:760px;margin:0 auto;padding:14px}
+.endfig img{display:block;width:min(260px,100%);height:auto;border-radius:12px;background:#eceef0}
+.endfig figcaption{display:grid;gap:12px;justify-items:start;flex:1;min-width:200px;padding:6px 10px}
+.endfig h3{margin:0;font:700 clamp(24px,3vw,34px)/1.1 var(--mont);letter-spacing:-.02em}
+.endfig .sub{margin:0}
 </style>
 </head>
 <body class="nojs">
@@ -553,7 +561,18 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 <div class="mk" id="mk" style="bottom:0"></div><div class="mt" id="mt" style="bottom:0">0 m</div></div>
 
 <dialog id="dlg" aria-labelledby="dt"><button class="ibtn x" id="dx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dbody"></div></dialog>
-
+<section id="ending">
+  <div class="wrap">
+    <figure class="endfig card-chai rv">
+      <img src="erwin.jpg" alt="Erwin Smith holding out his hand with a red rose in the foreground" width="432" height="480" loading="lazy">
+      <figcaption>
+        <span class="badge"><i class="dot"></i>Final scene</span>
+        <h3>Thanks for scrolling.</h3>
+        <p class="sub">Send me a message and <span class="hl">I will reply.</span></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 <script>
 var EMAIL='', LINKEDIN='';  /* add your details and the buttons appear in Contact */
 (function(){
