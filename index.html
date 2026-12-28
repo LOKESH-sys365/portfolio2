@@ -929,6 +929,8 @@ binit();bsize();brender();
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){bvis=e[0].isIntersecting;blast=performance.now()}).observe(bs);else bvis=true;
 addEventListener('resize',function(){var w=bs.clientWidth/2;if(Math.abs(w-ax)>1){var dx=w-ax;ax=w;bp.forEach(function(p){p.x+=dx;p.px+=dx});bc.x+=dx;bc.px+=dx}});
 requestAnimationFrame(bloop);
+ $('regname').textContent=r.n;var bR=$('bReg');if(bR)bR.textContent=r.n;
+[$('mkE'),$('bE')].forEach(function(s){if(s)s.querySelector('use').setAttribute('href','#'+r.e)});
 </script>
 </body>
 </html>
