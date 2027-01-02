@@ -80,31 +80,49 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 72%,transparent);backdro
 .ibtn:hover{border-color:var(--hair2)}
 .ibtn svg{width:17px;height:17px}
 #rg button span{display:inline}
+.nav nav a.mo{display:none}
+.navbtn{display:none}
+.navbtn .ic-x,.nav.menu .navbtn .ic-menu{display:none}
+.nav.menu .navbtn .ic-x{display:block}
 
-/* intro title card */
-#intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* intro loading sequence */
+#intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fafafa;overflow:hidden}
 #intro .door{position:absolute;top:0;bottom:0;width:50.2%;background:#060606;transition:transform 1s cubic-bezier(.77,0,.18,1)}
-#intro .l{left:0;border-right:1px solid rgba(255,255,255,.06)}#intro .r{right:0}
+#intro .l{left:0;border-right:1px solid rgba(255,255,255,.06);background:radial-gradient(circle at 100% 55%,rgba(111,211,154,.07),transparent 52%),#060606}
+#intro .r{right:0;background:radial-gradient(circle at 0 55%,rgba(111,211,154,.07),transparent 52%),#060606}
 #intro.open .l{transform:translateX(-101%)}#intro.open .r{transform:translateX(101%)}
-#intro .tc{position:relative;text-align:center;color:#fafafa;transition:opacity .5s}
-#intro.open .tc{opacity:0}
-#intro svg{width:168px;height:auto;overflow:visible;display:block;margin:0 auto 26px}
-#intro svg path{fill:rgba(250,250,250,0);stroke:#fafafa;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .15s cubic-bezier(.5,0,.2,1) forwards,fillin .7s 1.1s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fillin{to{fill:rgba(250,250,250,1)}}
-#intro .nm{font:700 clamp(30px,6vw,54px)/1 var(--onest);letter-spacing:.5em;margin-right:-.5em;opacity:0;animation:nm 1.1s 1.15s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes nm{from{opacity:0;letter-spacing:.8em}to{opacity:1;letter-spacing:.32em}}
-#intro .sb{margin-top:14px;font:500 12px/1 var(--mont);letter-spacing:.34em;text-transform:uppercase;color:#8a8a8a;opacity:0;animation:fadein .8s 1.9s forwards}
-@keyframes fadein{to{opacity:1}}
-#intro .skip{position:absolute;bottom:-90px;left:50%;transform:translateX(-50%);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#555;white-space:nowrap}
-#intro .sb b{color:var(--glint);font-weight:600}
 #intro .door:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Cpath d='M0 64V28h12V12h20V28h12V64Z' fill='%23141414'/%3E%3C/svg%3E") repeat-x bottom left}
-#intro .qs{position:relative;height:60px;margin:36px auto 0;width:min(540px,86vw)}
-#intro .qs p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:italic 500 clamp(15px,2.2vw,19px)/1.5 var(--sans);color:#bdbdbd;opacity:0;animation:qa 1.1s var(--d) forwards}
-#intro .qs p:last-child{color:#fafafa;animation-name:ql;animation-duration:.9s}
-@keyframes qa{0%{opacity:0;transform:translateY(8px)}18%,78%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes ql{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-@media(max-width:520px){#intro .sb{letter-spacing:.16em;font-size:11px;line-height:1.8;max-width:86vw;margin-left:auto;margin-right:auto}#intro .nm{letter-spacing:.3em}}
+#intro .boot{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;width:min(1120px,100% - 48px);height:100%;padding:clamp(20px,4vh,38px) 0;text-align:left;cursor:default;transition:opacity .4s ease}
+#intro.open .boot{opacity:0;pointer-events:none}
+.boot-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.boot-id{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 var(--onest);letter-spacing:-.01em;color:#fafafa}
+.boot-id svg{width:34px;height:20px;fill:#fafafa;filter:drop-shadow(0 2px 8px rgba(111,211,154,.45))}
+.boot-id i{font-style:normal;color:var(--orange)}
+.boot-skip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.02);color:#d8d8d8;font:600 12px/1 var(--sans);letter-spacing:.02em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.boot-skip span{font-size:14px;line-height:1;transition:transform .2s}
+.boot-skip:hover{color:#fff;border-color:var(--glint);background:rgba(111,211,154,.08)}
+.boot-skip:hover span{transform:translate(2px,-2px)}
+.boot-skip:focus-visible{outline:2px solid var(--glint);outline-offset:3px}
+.boot-mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:clamp(24px,5vh,56px) 0}
+.boot-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(16px,3vh,28px);font:600 11px/1.5 var(--mont);letter-spacing:.22em;text-transform:uppercase;color:var(--glint)}
+.boot-kicker i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--glint);box-shadow:0 0 0 0 rgba(111,211,154,.7);animation:bootPing 1.5s ease-out infinite}
+@keyframes bootPing{70%{box-shadow:0 0 0 8px rgba(111,211,154,0)}100%{box-shadow:0 0 0 0 rgba(111,211,154,0)}}
+.boot-word{max-width:960px;font:700 clamp(46px,8.8vw,118px)/.93 var(--onest);letter-spacing:-.04em;text-transform:uppercase;color:#fafafa;text-wrap:balance}
+.boot-word em{font-style:italic;font-weight:600;color:var(--glint)}
+.boot-word.swap{animation:bootWord .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bootWord{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.boot-line{max-width:580px;margin:clamp(16px,3vh,26px) 0 0;font:italic 500 clamp(15px,1.7vw,19px)/1.5 var(--sans);color:#b9c4bd}
+.boot-line.swap{animation:bootLine .55s .06s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bootLine{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.boot-bot{display:grid;gap:12px}
+.boot-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font:600 11px/1.4 var(--mont);letter-spacing:.18em;text-transform:uppercase;color:#8a948e}
+.boot-pct{font:700 13px/1 var(--mont);letter-spacing:.12em;color:var(--glint);font-variant-numeric:tabular-nums}
+.boot-note{text-align:right}
+.boot-meter{position:relative;height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.boot-meter i{display:block;width:0;height:100%;background:var(--glint);box-shadow:0 0 16px rgba(111,211,154,.85);transition:width .12s linear}
+@media(max-width:760px){#intro .boot{width:calc(100% - 40px)}.boot-word{font-size:clamp(42px,12.5vw,76px)}.boot-line{font-size:15px}.boot-note{font-size:10px;letter-spacing:.12em}}
+@media(max-width:420px){.boot-kicker{font-size:10px;letter-spacing:.16em}.boot-skip{padding:8px 12px}.boot-note{max-width:170px}.boot-line{font-size:14.5px}}
+@media(max-height:560px){#intro .boot{padding:16px 0}.boot-mid{padding:12px 0}.boot-kicker{margin-bottom:10px}.boot-word{font-size:clamp(34px,10vh,64px)}.boot-line{margin-top:12px;font-size:14px}.boot-note{display:none}}
 
 /* hero */
 .hero{padding:150px 24px 40px;text-align:center}
@@ -112,6 +130,7 @@ header.nav.solid{background:color-mix(in srgb,var(--bg) 72%,transparent);backdro
 .hero h1{font-weight:800;font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.04em;max-width:960px;margin:0 auto}
 .hero .lead{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:680px;margin:24px auto 0}
 .hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero .btns .btn-ghost{padding:13px 10px;color:var(--mut)}
 .up{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 html.ready .up{opacity:1;transform:none}
 html.ready .up:nth-child(2){transition-delay:.1s}html.ready .up:nth-child(3){transition-delay:.2s}html.ready .up:nth-child(4){transition-delay:.3s}html.ready .up:nth-child(5){transition-delay:.45s}
@@ -141,6 +160,9 @@ section{padding:104px 0;position:relative}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 .nojs .rv{opacity:1;transform:none}
+.nojs #intro{display:none}
+.nojs .up{opacity:1;transform:none}
+.nojs #titan{transform:none}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:34px}
@@ -214,6 +236,7 @@ section{padding:104px 0;position:relative}
 /* missions (course cards) */
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 22px}
 .toolbar .cnt{font-size:14px;color:var(--mut)}
+#flt{flex-wrap:wrap}
 .toolbar .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .list.row{grid-template-columns:1fr}
@@ -243,6 +266,12 @@ dialog .in{padding:26px 28px 28px}
 dialog h3{font:800 26px/1.15 var(--sans);letter-spacing:-.03em;margin:6px 0 4px}
 dialog .x{position:absolute;right:12px;top:12px;z-index:3}
 dialog .d{color:var(--mut);margin:12px 0 18px}
+.bb{margin:0 0 20px;padding:18px 20px;border:1px solid var(--hair);border-radius:12px;background:var(--fill)}
+.bb h4,.dlab{margin:0 0 12px;font:600 11px/1 var(--mont);letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+.bb ol{margin:0;padding:0;list-style:none;display:grid;gap:11px;counter-reset:bb}
+.bb li{position:relative;padding-left:28px;font-size:14px;line-height:1.55;color:var(--mut);counter-increment:bb}
+.bb li:before{content:counter(bb,decimal-leading-zero);position:absolute;left:0;top:2px;font:700 10px/1.5 var(--mont);letter-spacing:.06em;color:var(--glint)}
+.dlab{margin-bottom:10px}
 dialog .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 
 /* skills wires */
@@ -377,6 +406,28 @@ footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;backg
 .alt .mt{position:absolute;right:22px;transform:translateY(50%);font-weight:700;color:var(--glint);white-space:nowrap}
 @media(max-width:1280px){.alt{display:none}}
 
+/* writing */
+.sub a.hl{border-bottom:1px solid color-mix(in srgb,var(--hl) 45%,transparent);transition:color .2s,border-color .2s}
+.sub a.hl:hover{color:var(--orange);border-color:var(--orange)}
+.feat{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);padding:0;overflow:hidden;transition:border-color .25s,transform .25s}
+.feat:hover{border-color:var(--hair2);transform:translateY(-3px)}
+.feat-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:300px;padding:26px;overflow:hidden;border-right:1px solid var(--hair);background:radial-gradient(circle at 78% 18%,color-mix(in srgb,var(--orange) 26%,transparent),transparent 46%),radial-gradient(circle at 16% 92%,color-mix(in srgb,var(--glint) 22%,transparent),transparent 52%),var(--solid)}
+.feat-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(140deg,#000,transparent 68%);mask-image:linear-gradient(140deg,#000,transparent 68%)}
+.feat-art>*{position:relative;z-index:1}
+.feat-kicker{font:600 11px/1 var(--mont);letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
+.feat-mark{width:76px;height:76px;flex:none;color:var(--fg);filter:drop-shadow(0 4px 18px color-mix(in srgb,var(--orange) 45%,transparent))}
+.feat-no{font:700 46px/1 var(--mont);letter-spacing:-.05em;color:color-mix(in srgb,var(--fg) 16%,transparent)}
+.feat-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(24px,3.2vw,38px)}
+.feat-meta{margin:0;font:600 11.5px/1.4 var(--mont);letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.feat-body h3{margin:0;font:700 clamp(24px,3vw,34px)/1.12 var(--mont);letter-spacing:-.025em}
+.feat-body>p:not(.feat-meta){margin:0;color:var(--mut);font-size:15.5px;line-height:1.65;max-width:56ch}
+.feat-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:14px 0 4px;font:600 14px/1 var(--sans);color:var(--fg);border-bottom:1px solid var(--hair2);transition:color .2s,border-color .2s}
+.feat-more svg{width:15px;height:15px;transition:transform .2s}
+.feat:hover .feat-more{color:var(--orange);border-color:var(--orange)}
+.feat:hover .feat-more svg{transform:translate(2px,-2px)}
+.feat:focus-visible{outline:2px solid var(--glint);outline-offset:4px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat-art{min-height:150px;flex-direction:row;align-items:flex-end;padding:20px;border-right:0;border-bottom:1px solid var(--hair)}.feat-mark{width:58px;height:58px}.feat-no{font-size:38px}.feat-body{padding:22px 20px 24px}}
+
 /* blood ui console */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:20px;align-items:start}
 .bnotes{display:grid;gap:14px}
@@ -394,7 +445,33 @@ html[data-theme=light] .blood-frame{background:#f8f8f7}
 
 @media(max-width:1020px){.nav nav a.hm{display:none}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.mapwrap,.cta{grid-template-columns:1fr}.pnl{min-height:0}.stats{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.list.row .cc{flex-direction:column}.list.row .cc-media{width:100%;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--hair)}}
-@media(max-width:760px){.nav nav{display:none}.nav .wrap{gap:10px}.nav .tools{margin-left:auto}#rg button span{display:none}.hero{padding-top:118px}.walls{grid-template-columns:1fr}.wallc:nth-child(n){min-height:0}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}.list,.certs{grid-template-columns:1fr}section{padding:72px 0}.wbox{grid-template-columns:128px minmax(0,1fr);gap:38px}.sn{font-size:12.5px;padding:7px 8px}.gl{font-size:9.5px}.br small{display:none}.br span{font-size:14px;padding-right:32px}.br em{font-size:19px;right:10px}.br{padding:6px 12px;min-height:54px;width:100%}.br:nth-child(even){margin-left:7%;width:93%}.scene{margin-top:40px;border-radius:14px}.orb.o2{display:none}.cohort .r2{display:none}.cohort{min-height:400px}.orb{--rx:120px;--ry:110px}.cohort .r1{width:250px;height:230px}.toolbar .r{width:100%;justify-content:space-between}}
+/* mobile navigation panel */
+@media(max-width:760px){
+ .nav .wrap{gap:8px}
+ .nav .tools{margin-left:auto;gap:6px}
+ .mark{font-size:18px;gap:8px}
+ .mark svg{width:29px;height:18px}
+ .navbtn{display:inline-flex}
+ #rg{padding:2px;gap:1px}
+ #rg button span{display:none}
+ #rg button{padding:7px 6px;min-height:34px}
+ .nav nav{position:absolute;top:calc(100% + 6px);left:12px;right:12px;display:flex;flex-direction:column;gap:2px;margin:0;padding:10px;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--hair2);border-radius:16px;box-shadow:0 26px 60px -18px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s;max-height:calc(100vh - 86px);overflow:auto}
+ .nav.menu nav{opacity:1;visibility:visible;transform:none}
+ .nav nav a,.nav nav a.hm,.nav nav a.mo{display:block;padding:12px 14px;border:0;border-radius:10px;font:600 15px/1.2 var(--sans);color:var(--fg)}
+ .nav nav a:hover{background:var(--fill);color:var(--fg)}
+ .nav nav a.on{background:color-mix(in srgb,var(--fg) 8%,transparent);box-shadow:inset 2px 0 0 var(--glint);border:0;color:var(--fg)}
+ .hero{padding-top:118px;padding-left:0;padding-right:0}.walls{grid-template-columns:1fr}.wallc:nth-child(n){min-height:0}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}.list,.certs{grid-template-columns:1fr}section{padding:72px 0}.wbox{grid-template-columns:128px minmax(0,1fr);gap:38px}.sn{font-size:12.5px;padding:7px 8px}.gl{font-size:9.5px}.br small{display:none}.br span{font-size:14px;padding-right:32px}.br em{font-size:19px;right:10px}.br{padding:6px 12px;min-height:54px;width:100%}.br:nth-child(even){margin-left:7%;width:93%}.scene{margin-top:40px;border-radius:14px}.orb.o2{display:none}.cohort .r2{display:none}.cohort{min-height:400px}.orb{--rx:120px;--ry:110px}.cohort .r1{width:250px;height:230px}.toolbar .r{width:100%;justify-content:space-between}}
+@media(max-width:420px){
+ .nav .wrap{padding:0 16px;gap:6px}
+ .nav .tools{gap:5px}
+ .mark{font-size:16.5px;gap:7px}
+ .mark svg{width:26px;height:17px}
+ #rg button{padding:7px 4px}
+ .nav .tools .ibtn{width:34px;height:34px}
+ .bb{padding:14px 15px}
+ .bb li{padding-left:26px;font-size:13.5px}
+}
+@media(max-width:340px){.mark span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}#titan{transform:none}html{scroll-behavior:auto}}
 @media print{.backdrop,.nav,.alt,#intro{display:none}.rv,.up{opacity:1;transform:none}}
 
@@ -475,14 +552,26 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 </defs></svg>
 <div class="backdrop" aria-hidden="true"></div>
 
-<div id="intro" aria-hidden="true"><div class="door l"></div><div class="door r"></div>
-<div class="tc"><svg viewBox="-150 -110 300 170" aria-hidden="true"><path pathLength="1" d="M8 0L120-100 92-34 138-48 78 22 104 56 8 36Z"/><path pathLength="1" transform="scale(-1 1)" d="M8 0L120-100 92-34 138-48 78 22 104 56 8 36Z"/></svg>
-<div class="nm">SIDDHARTH</div><div class="sb">Full stack developer <b>with AI integration</b></div><div class="qs" aria-hidden="true"><p style="--d:2.2s">&ldquo;Every wall is just a problem waiting for the right gear.&rdquo;</p><p style="--d:3.3s">&ldquo;Hold the line. Ship the build.&rdquo;</p><p style="--d:4.4s">&ldquo;Beyond every wall, something worth building.&rdquo;</p></div><div class="skip">Click to skip</div></div></div>
+<div id="intro" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Loading Siddharth's portfolio">
+<div class="door l"></div><div class="door r"></div>
+<div class="boot">
+<div class="boot-top"><span class="boot-id"><svg aria-hidden="true"><use href="#e-sc"/></svg><span>SIDDHARTH<i>.</i></span></span><button class="boot-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button></div>
+<div class="boot-mid">
+<div class="boot-kicker"><i aria-hidden="true"></i><span class="boot-step">SURVEY CORPS // BOOT SEQUENCE</span></div>
+<div class="boot-word">HOLDING<br>THE <em>WALL.</em></div>
+<p class="boot-line">“Every wall is just a problem waiting for the right gear.”</p>
+</div>
+<div class="boot-bot">
+<div class="boot-row"><span class="boot-pct">00</span><span class="boot-note">Booting the portfolio</span></div>
+<div class="boot-meter" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+</div>
+</div>
+</div>
 
 <header class="nav" id="hd"><div class="wrap">
 <a class="mark" href="#top" aria-label="Siddharth, top of page"><svg class="ic" id="mkE" fill="currentColor"><use href="#e-sc"/></svg><span>Siddharth<i>.</i></span></a>
-<nav id="nav"><a href="#about">About</a><a class="hm" href="#paradis">Map</a><a href="#missions">Projects</a><a href="#skills">Skills</a><a class="hm" href="#certificates">Certificates</a><a class="hm" href="#journey">Journey</a><a class="hm" href="#activity">Activity</a><a href="#contact">Contact</a></nav>
-<div class="tools"><div class="seg" id="rg" role="group" aria-label="Choose your regiment"></div><button class="ibtn" id="th" type="button" aria-label="Toggle light and dark theme"></button></div>
+<nav id="nav" aria-label="Primary"><a href="#about">About</a><a class="hm" href="#paradis">Map</a><a href="#missions">Projects</a><a href="#skills">Skills</a><a class="hm" href="#certificates">Certificates</a><a class="hm" href="#journey">Journey</a><a class="hm" href="#activity">Activity</a><a class="mo" href="#writing">Writing</a><a class="mo" href="#console">Blood UI</a><a href="#contact">Contact</a></nav>
+<div class="tools"><div class="seg" id="rg" role="group" aria-label="Choose your regiment"></div><button class="ibtn" id="th" type="button" aria-label="Toggle light and dark theme"></button><button class="ibtn navbtn" id="nb" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div></header>
 
 <main id="top">
@@ -490,7 +579,7 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 <div class="up"><span class="badge"><i class="dot"></i><span id="regname">Survey Corps</span><b>·</b>Open to SDE internships</span></div>
 <h1 class="up">Siddharth builds <span style="white-space:nowrap">full-stack</span> apps with AI that stays local.</h1>
 <p class="lead up">Third-year B.Tech CSE student working with Spring Boot, React, Ollama and pgvector, building features that <span class="hl">run on the user’s own machine</span>.</p>
-<div class="btns up"><a class="btn btn-solid" href="#missions">View projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-outline" href="https://github.com/LOKESH-sys365" target="_blank" rel="noopener">GitHub</a></div>
+<div class="btns up"><a class="btn btn-solid" href="#missions">View projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-outline" href="#journey">Explore journey</a><a class="btn btn-ghost" href="https://github.com/SidhTyagi2006" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
 
 <div class="wrap"><div class="scene up" id="scene" role="img" aria-label="The Colossal Titan rising over the far wall at dawn">
@@ -548,7 +637,7 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 
 <section id="missions"><div class="wrap">
 <div class="head rv"><p class="eyebrow">Projects</p><h2>All <em>missions.</em></h2><p class="sub">Everything I have built so far, from a vanilla JavaScript cart to an offline voice assistant, a 3D second brain and a DNA storage simulator.</p></div>
-<div class="toolbar rv"><div class="seg" id="flt" role="group" aria-label="Filter projects"><button class="on" data-f="all">All</button><button data-f="ai">AI</button><button data-f="full">Full stack</button><button data-f="small">Small builds</button></div>
+<div class="toolbar rv"><div class="seg" id="flt" role="group" aria-label="Filter projects"><button class="on" data-f="all">All</button><button data-f="feat">Featured</button><button data-f="ai">AI</button><button data-f="full">Full stack</button><button data-f="small">Small builds</button></div>
 <div class="r"><span class="cnt" id="cnt">Showing 9 projects</span><div class="seg" id="lay" role="group" aria-label="Layout"><button class="on" data-l="grid" aria-label="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button data-l="row" aria-label="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></div>
 <div class="list" id="list"></div>
 </div></section>
@@ -581,13 +670,30 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 </div></div></section>
 
 <section id="activity"><div class="wrap">
-<div class="head rv"><p class="eyebrow">Activity</p><h2>Contribution <em>wall.</em></h2><p class="sub">My last year of commits, pulled live from GitHub (<span class="hl">LOKESH-sys365</span>).</p></div>
+<div class="head rv"><p class="eyebrow">Activity</p><h2>Contribution <em>wall.</em></h2><p class="sub">My last year of commits, pulled live from GitHub (<span class="hl">SidhTyagi2006</span>).</p></div>
 <div class="gh card-chai gh-card rv" id="gh">
-<div class="gh-top"><ul class="gh-stats" id="ghS" aria-live="polite"></ul><a class="btn btn-outline sm" href="https://github.com/LOKESH-sys365" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<div class="gh-top"><ul class="gh-stats" id="ghS" aria-live="polite"></ul><a class="btn btn-outline sm" href="https://github.com/SidhTyagi2006" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 <div class="gh-scroll" id="ghSc"><div class="gh-in"><div class="gh-months" id="ghM" aria-hidden="true"></div><div class="gh-grid" id="ghG" role="img" aria-label="GitHub contribution calendar for the last year"></div></div></div>
 <div class="gh-foot"><p class="gh-tip" id="ghT" aria-live="polite">Loading contributions…</p><div class="gh-leg" aria-hidden="true">Less <i class="gh-cell" data-l="0"></i><i class="gh-cell" data-l="1"></i><i class="gh-cell" data-l="2"></i><i class="gh-cell" data-l="3"></i><i class="gh-cell" data-l="4"></i> More</div></div>
 </div>
-<div class="repos rv"><h3>Selected repositories</h3><div class="rg"><a class="repo card-chai" href="https://github.com/LOKESH-sys365/-Hotel-Management-System-AI-RAG-Module" target="_blank" rel="noopener"><b>Hotel Management System</b><span>Spring Boot and React hotel app with a RAG module for AI chat.</span><em>Spring Boot · React · pgvector ↗</em></a><a class="repo card-chai" href="https://github.com/LOKESH-sys365/elderly-agent-ai" target="_blank" rel="noopener"><b>Maya</b><span>An offline-first voice assistant for elderly users.</span><em>Spring Boot · Ollama · WebRTC ↗</em></a><a class="repo card-chai" href="https://github.com/LOKESH-sys365/second-memory" target="_blank" rel="noopener"><b>Second Brain</b><span>A 3D knowledge vault with cited AI answers.</span><em>Next.js · Three.js · Python ↗</em></a></div></div>
+<div class="repos rv"><h3>Selected repositories</h3><div class="rg"><a class="repo card-chai" href="https://github.com/SidhTyagi2006/-Hotel-Management-System-AI-RAG-Module" target="_blank" rel="noopener"><b>Hotel Management System</b><span>Spring Boot and React hotel app with a RAG module for AI chat.</span><em>Spring Boot · React · pgvector ↗</em></a><a class="repo card-chai" href="https://github.com/SidhTyagi2006/elderly-agent-ai" target="_blank" rel="noopener"><b>Maya</b><span>An offline-first voice assistant for elderly users.</span><em>Spring Boot · Ollama · WebRTC ↗</em></a><a class="repo card-chai" href="https://github.com/SidhTyagi2006/second-memory" target="_blank" rel="noopener"><b>Second Brain</b><span>A 3D knowledge vault with cited AI answers.</span><em>Next.js · Three.js · Python ↗</em></a></div></div>
+</div></section>
+
+<section id="writing"><div class="wrap">
+<div class="head rv"><p class="eyebrow">Writing</p><h2>Notes on browsers, privacy and the <em>web.</em></h2><p class="sub">Occasional essays on how the tools I use every day actually work. The latest is published on <a class="hl" href="https://medium.com/@sidtyagim" target="_blank" rel="noopener">Medium</a>.</p></div>
+<a class="feat card-chai rv" href="https://medium.com/@sidtyagim/how-brave-actually-blocks-ads-b3381a3f47e1" target="_blank" rel="noopener">
+<div class="feat-art" aria-hidden="true">
+<span class="feat-kicker">Medium · Essay</span>
+<svg class="feat-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 53 14v15c0 13.2-8.8 22.9-21 27C19.8 51.9 11 42.2 11 29V14L32 6Z"/><rect x="21" y="23" width="22" height="15" rx="3"/><path d="M21 30.5h22M28 23v15M36 23v15"/><path d="M20 47 47 19" stroke="var(--orange)" stroke-width="3.4"/></svg>
+<span class="feat-no">01</span>
+</div>
+<div class="feat-body">
+<p class="feat-meta">By Siddharth Tyagi · 2 min read</p>
+<h3>How Brave Actually Blocks Ads</h3>
+<p>Brave doesn’t bolt an ad blocker onto Chromium as an extension. Shields is built into the browser itself. A plain-English look at how it checks page requests, cleans up leftover ad space and handles the sneaky trackers.</p>
+<span class="feat-more">Read on Medium <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+</div>
+</a>
 </div></section>
 
 <section id="console"><div class="wrap">
@@ -607,22 +713,22 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 <section id="contact"><div class="wrap cta">
 <div class="rv"><p class="eyebrow">Contact</p><h2>Looking for SDE internships, hackathon teams and <em>collaborations.</em></h2>
 <p class="sub">Backend or AI-native work is my focus. <span class="hl">Reach out and I’ll reply.</span></p>
-<div class="btns" id="cl"><a class="btn btn-solid" href="https://github.com/LOKESH-sys365" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+<div class="btns" id="cl"><a class="btn btn-solid" href="https://github.com/SidhTyagi2006" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-outline" href="https://medium.com/@sidtyagim" target="_blank" rel="noopener">Medium</a></div></div>
 <div class="id rv"><div class="cohort card-chai" id="idc">
 <span class="live"><i class="dot"></i>Open to internships</span><svg class="em ic" id="idE" fill="currentColor"><use href="#e-sc"/></svg>
 <div class="ring r1"></div><div class="ring r2"></div>
 <div class="orb o1"><span style="--i:0"><b>Java</b></span><span style="--i:1"><b>Spring Boot</b></span><span style="--i:2"><b>React</b></span><span style="--i:3"><b>Ollama</b></span><span style="--i:4"><b>pgvector</b></span><span style="--i:5"><b>MySQL</b></span></div>
 <div class="orb o2"><span style="--i:0"><b>Redis</b></span><span style="--i:1"><b>WebRTC</b></span><span style="--i:2"><b>Python</b></span><span style="--i:3"><b>Firebase</b></span></div>
 <div class="nm">Siddharth</div><p class="rl" id="idR">Developer ID · Survey Corps</p>
-<p class="fx">B.Tech CSE · Class of 2028 · LOKESH-sys365</p>
+<p class="fx">B.Tech CSE · Class of 2028 · SidhTyagi2006</p>
 </div></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <div class="fgrid"><div><a class="mark" href="#top" style="padding:0"><svg class="ic" fill="currentColor"><use href="#e-sc"/></svg><span>Siddharth<i>.</i></span></a><p>Full stack &amp; AI developer. Spring Boot, React, and AI that stays on the user’s own machine.</p></div>
-<div><h4>Explore</h4><a href="#about">About</a><a href="#paradis">Map</a><a href="#missions">Projects</a><a href="#skills">Skills</a><a href="#activity">Activity</a><a href="#console">Blood UI</a></div>
-<div><h4>Elsewhere</h4><a href="https://github.com/LOKESH-sys365" target="_blank" rel="noopener">GitHub</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></div>
+<div><h4>Explore</h4><a href="#about">About</a><a href="#paradis">Map</a><a href="#missions">Projects</a><a href="#skills">Skills</a><a href="#activity">Activity</a><a href="#writing">Writing</a><a href="#console">Blood UI</a></div>
+<div><h4>Elsewhere</h4><a href="https://github.com/SidhTyagi2006" target="_blank" rel="noopener">GitHub</a><a href="https://medium.com/@sidtyagim" target="_blank" rel="noopener">Medium</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></div>
 <div class="fbot"><span>© 2026 Siddharth</span><span>Dedicate your heart.</span></div>
 </div></footer>
 
@@ -633,8 +739,8 @@ h2 em{font-style:italic;font-weight:700;color:var(--hl)}
 <div class="lanyard" id="badge" tabindex="0" role="button" aria-label="Developer ID badge. Drag to stretch and swing it. Press Enter to flip it."><span class="clip" aria-hidden="true"></span><div class="bin" id="bin">
 <div class="bf front"><div class="btop"><span class="tag">ID Badge</span><span>No. 01</span></div><canvas class="art" id="bcv" aria-hidden="true"></canvas><div class="plate"><b>Siddharth</b><small>Full stack &amp; AI developer</small></div><div class="bfoot"><div>Regiment<b id="bReg">Survey Corps</b></div><div>Action<b>Flip ↻</b></div></div></div>
 <div class="bf back"><div class="btop"><span class="tag">Developer ID</span><svg class="bem" id="bE" fill="currentColor"><use href="#e-sc"/></svg></div>
-<dl><dt>College</dt><dd>Raj Kumar Goel Institute of Technology</dd><dt>Degree</dt><dd>B.Tech CSE · Class of 2028</dd><dt>Stack</dt><dd>Java · Spring Boot · React · Ollama RAG</dd><dt>GitHub</dt><dd>LOKESH-sys365</dd></dl>
-<div class="qrow"><div class="qr"><svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for github.com/LOKESH-sys365"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h1v1h-1zM14 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h1v1h-1zM14 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h3v1h-3zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM6 8h4v1h-4zM12 8h4v1h-4zM17 8h1v1h-1zM19 8h3v1h-3zM27 8h2v1h-2zM3 9h3v1h-3zM11 9h4v1h-4zM16 9h2v1h-2zM19 9h1v1h-1zM22 9h4v1h-4zM27 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM9 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h4v1h-4zM25 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM10 11h3v1h-3zM14 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM0 12h5v1h-5zM6 12h2v1h-2zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h4v1h-4zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h2v1h-2zM22 13h1v1h-1zM24 13h2v1h-2zM28 13h1v1h-1zM1 14h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h6v1h-6zM20 14h1v1h-1zM23 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h3v1h-3zM12 15h5v1h-5zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h4v1h-4zM0 16h2v1h-2zM3 16h2v1h-2zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h2v1h-2zM17 16h2v1h-2zM24 16h3v1h-3zM28 16h1v1h-1zM0 17h2v1h-2zM4 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h3v1h-3zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h4v1h-4zM28 17h1v1h-1zM0 18h3v1h-3zM6 18h2v1h-2zM10 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h2v1h-2zM28 18h1v1h-1zM0 19h1v1h-1zM3 19h2v1h-2zM7 19h3v1h-3zM12 19h3v1h-3zM16 19h1v1h-1zM21 19h3v1h-3zM25 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h4v1h-4zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h6v1h-6zM27 20h1v1h-1zM8 21h6v1h-6zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h3v1h-3zM0 22h7v1h-7zM8 22h3v1h-3zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM15 23h2v1h-2zM19 23h2v1h-2zM24 23h2v1h-2zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM13 24h2v1h-2zM18 24h7v1h-7zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h2v1h-2zM23 25h1v1h-1zM25 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h4v1h-4zM15 26h1v1h-1zM17 26h8v1h-8zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h2v1h-2zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h3v1h-3zM28 27h1v1h-1zM0 28h7v1h-7zM10 28h2v1h-2zM14 28h2v1h-2zM17 28h3v1h-3zM22 28h1v1h-1zM24 28h1v1h-1z" fill="#0a0a0a"/></svg></div><p><b>Scan to open</b>github.com/LOKESH-sys365<span class="live"><i class="dot"></i>Open to internships</span></p></div></div>
+<dl><dt>College</dt><dd>Raj Kumar Goel Institute of Technology</dd><dt>Degree</dt><dd>B.Tech CSE · Class of 2028</dd><dt>Stack</dt><dd>Java · Spring Boot · React · Ollama RAG</dd><dt>GitHub</dt><dd>SidhTyagi2006</dd></dl>
+<div class="qrow"><div class="qr"><svg viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for github.com/SidhTyagi2006"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h7v1h-7zM10 0h2v1h-2zM13 0h1v1h-1zM16 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h4v1h-4zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h3v1h-3zM16 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h4v1h-4zM17 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM17 5h4v1h-4zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h4v1h-4zM16 7h2v1h-2zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM10 8h2v1h-2zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM11 9h1v1h-1zM14 9h2v1h-2zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h3v1h-3zM11 10h1v1h-1zM13 10h1v1h-1zM18 10h1v1h-1zM21 10h2v1h-2zM24 10h1v1h-1zM26 10h3v1h-3zM0 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM16 12h2v1h-2zM21 12h2v1h-2zM25 12h1v1h-1zM27 12h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h4v1h-4zM15 13h3v1h-3zM19 13h4v1h-4zM25 13h1v1h-1zM28 13h1v1h-1zM6 14h3v1h-3zM14 14h3v1h-3zM18 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h2v1h-2zM3 15h1v1h-1zM9 15h1v1h-1zM11 15h4v1h-4zM16 15h3v1h-3zM20 15h3v1h-3zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h2v1h-2zM14 16h4v1h-4zM19 16h2v1h-2zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM2 17h2v1h-2zM5 17h1v1h-1zM8 17h5v1h-5zM14 17h2v1h-2zM17 17h1v1h-1zM21 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM6 18h1v1h-1zM8 18h6v1h-6zM16 18h2v1h-2zM21 18h1v1h-1zM23 18h2v1h-2zM27 18h2v1h-2zM1 19h3v1h-3zM11 19h1v1h-1zM16 19h10v1h-10zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h2v1h-2zM6 20h5v1h-5zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h6v1h-6zM8 21h2v1h-2zM12 21h2v1h-2zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h1v1h-1zM11 22h2v1h-2zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM13 23h3v1h-3zM17 23h2v1h-2zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h2v1h-2zM20 24h5v1h-5zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h4v1h-4zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h4v1h-4zM13 26h1v1h-1zM16 26h4v1h-4zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h4v1h-4zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h3v1h-3zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM11 28h1v1h-1zM17 28h5v1h-5zM23 28h2v1h-2zM27 28h2v1h-2z" fill="#0a0a0a"/></svg></div><p><b>Scan to open</b>github.com/SidhTyagi2006<span class="live"><i class="dot"></i>Open to internships</span></p></div></div>
 </div></div></div>
 <p class="bhint">Drag the badge to stretch it. Click to flip.<button class="btn btn-outline sm" id="bflip" type="button">Flip badge</button></p></div>
 <dialog id="dlg" aria-labelledby="dt"><button class="ibtn x" id="dx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dbody"></div></dialog>
@@ -686,43 +792,106 @@ var sr=st('reg');REG.forEach(function(r,i){if(r.id===sr)curReg=i});
 var sth=st('theme');root.setAttribute('data-theme',sth==='light'?'light':'dark');th.innerHTML=root.getAttribute('data-theme')==='dark'?SUN:MOON;
 applyReg(curReg);
 
-/* intro title card */
+/* intro loading sequence */
 var intro=$('intro'),seen=null;try{seen=sessionStorage.getItem('intro')}catch(e){}
 function ready(){root.classList.add('ready')}
-if(RM||seen){intro.remove();ready()}else{
- document.body.classList.add('lock');intro.removeAttribute('aria-hidden');var done=false,t1,t2;
- function finish(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);intro.classList.add('open');ready();setTimeout(function(){intro.remove();document.body.classList.remove('lock')},1100);try{sessionStorage.setItem('intro','1')}catch(e){}}
- t1=setTimeout(finish,5900);intro.addEventListener('click',finish);addEventListener('keydown',finish,{once:true})}
+if(RM||seen||!intro){if(intro)intro.remove();ready()}else{
+ document.body.classList.add('lock');intro.removeAttribute('aria-hidden');
+ var bootBg=[].filter.call(document.body.children,function(el){return el!==intro&&el.tagName!=='SCRIPT'});
+ bootBg.forEach(function(el){el.setAttribute('inert','')});
+ var BOOT_MS=3400,BOOT_STAGES=[
+  {at:0,step:'SURVEY CORPS // BOOT SEQUENCE',word:'HOLDING<br>THE <em>WALL.</em>',line:'“Every wall is just a problem waiting for the right gear.”',note:'Booting the portfolio'},
+  {at:800,step:'MAPPING THE TERRAIN',word:'CHECKING<br>THE <em>GEAR.</em>',line:'“Nine missions. Three walls. One portfolio.”',note:'Wiring the projects'},
+  {at:1600,step:'FINAL DISPATCH',word:'OPENING<br>THE <em>GATES.</em>',line:'“Hold the line. Ship the build.”',note:'Opening the gates'},
+  {at:2350,step:'WELCOME TO SIDDHARTH’S PORTFOLIO',word:'READY TO<br><em>DEPLOY.</em>',line:'“Beyond every wall, something worth building.”',note:'Ready to deploy'}
+ ],bootTimers=[],bootDone=false,bootStart=performance.now(),
+ bootWord=intro.querySelector('.boot-word'),bootLine=intro.querySelector('.boot-line'),bootStep=intro.querySelector('.boot-step'),bootNote=intro.querySelector('.boot-note'),bootPct=intro.querySelector('.boot-pct'),bootBar=intro.querySelector('.boot-meter i'),bootMeter=intro.querySelector('.boot-meter');
+ function bootTick(){
+  if(bootDone)return;
+  var pct=Math.min(100,Math.round((performance.now()-bootStart)/BOOT_MS*100));
+  bootPct.textContent=(pct<10?'0':'')+pct;bootBar.style.width=pct+'%';bootMeter.setAttribute('aria-valuenow',pct);
+  if(pct<100)bootTimers.push(setTimeout(bootTick,60));
+ }
+ function bootStage(s){
+  if(bootDone)return;
+  bootStep.textContent=s.step;bootNote.textContent=s.note;bootWord.innerHTML=s.word;bootLine.textContent=s.line;
+  [bootWord,bootLine].forEach(function(el){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')});
+ }
+ BOOT_STAGES.forEach(function(s,i){if(i)bootTimers.push(setTimeout(function(){bootStage(s)},s.at))});
+ bootTick();
+ function bootKey(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()}
+ function finish(){
+  if(bootDone)return;bootDone=true;
+  bootTimers.forEach(clearTimeout);bootTimers=[];
+  removeEventListener('keydown',bootKey);
+  bootPct.textContent='100';bootBar.style.width='100%';bootMeter.setAttribute('aria-valuenow',100);
+  bootBg.forEach(function(el){el.removeAttribute('inert')});
+  intro.classList.add('open');ready();
+  try{sessionStorage.setItem('intro','1')}catch(e){}
+  setTimeout(function(){if(intro.parentNode)intro.remove();document.body.classList.remove('lock')},1080);
+ }
+ bootTimers.push(setTimeout(finish,BOOT_MS));
+ intro.addEventListener('click',finish);
+ addEventListener('keydown',bootKey);
+ var bootSkip=intro.querySelector('.boot-skip');if(bootSkip)bootSkip.focus({preventScroll:true});
+}
 
 /* project data */
 var P=[
 {n:'01',b:'Flagship',w:'Wall Sina',m:'150 m',t:'Hotel management system with AI chat',k:'Full stack + AI retrieval',x:320,y:320,f:1,g:'ai full',
- s:'A full-stack hotel app for rooms, customers, bookings and spa services. A retrieval-augmented assistant answers questions from the hotel’s own knowledge base, using Ollama embeddings stored in PostgreSQL with pgvector.',
- c:['Spring Boot','React','JWT','MySQL','pgvector','Ollama'],l:[['Live demo','https://hotel-management-frontend-ebon.vercel.app'],['Source code','https://github.com/LOKESH-sys365/-Hotel-Management-System-AI-RAG-Module']]},
+ s:'A full-stack hotel app for rooms, customers, bookings and spa services. A retrieval-augmented assistant answers questions from the hotel’s own knowledge base, using HuggingFace embeddings stored in PostgreSQL with pgvector.',
+ h:['Two databases, one app: MySQL (Aiven) stores rooms, customers, bookings and spa records, while PostgreSQL with pgvector (Neon) holds the AI knowledge base.',
+    'Text is chunked with overlap by /api/ingest/text and embedded with all-MiniLM-L6-v2; /api/chat/ask retrieves the closest passages and asks Llama 3.1 8B Instruct to answer from them.',
+    'JWT-secured CRUD endpoints cover rooms, customers, bookings and spa services, with SpringDoc Swagger UI documenting the API.'],
+ c:['Spring Boot','React','JWT','MySQL','pgvector','HuggingFace'],l:[['Live demo','https://hotel-management-frontend-ebon.vercel.app'],['Source code','https://github.com/SidhTyagi2006/-Hotel-Management-System-AI-RAG-Module']]},
 {n:'02',b:'Offline AI',w:'Wall Rose',m:'100 m',t:'Maya, voice assistant for elderly users',k:'Backend + on-device AI',x:445,y:215,g:'ai',
  s:'An offline-first assistant with big buttons and spoken replies. It handles medication reminders, a symptom checker that never diagnoses, WebRTC family video calls and an emergency SOS. Audio and the language model stay on the device.',
- c:['Spring Boot 3','Java 17','Redis','WebRTC','Ollama','Vosk'],l:[['Source code','https://github.com/LOKESH-sys365/elderly-agent-ai']]},
+ h:['The voice loop runs offline end to end: hold-to-talk, Vosk speech-to-text, a local LLM through Ollama, then Piper text-to-speech.',
+    'An agent tool loop handles medication reminders, a symptom checker, family video calls and emergency SOS by voice.',
+    'The symptom checker runs a deterministic red-flag scan and never diagnoses; family calls are WebRTC peer-to-peer over the home LAN, with WebSocket carrying only signalling.',
+    'MySQL keeps durable data, Redis holds sessions, history and rate limits, and JWT roles separate seniors, caregivers and admins.'],
+ c:['Spring Boot 3','Java 17','Redis','WebRTC','Ollama','Vosk'],l:[['Source code','https://github.com/SidhTyagi2006/elderly-agent-ai']]},
 {n:'03',b:'Full stack',w:'Wall Rose',m:'100 m',t:'E-commerce app',k:'React frontend + Firebase',x:195,y:425,g:'full',
  s:'A shop with search and filters, cart, protected checkout and order history, plus an admin dashboard to add, edit and delete products and view orders and users.',
- c:['React 18','Firebase','Redux Toolkit','Tailwind'],l:[['Source code','https://github.com/LOKESH-sys365/full-stack-ecom-firebase-main']]},
+ h:['Firebase Auth handles email and password sign-up and login; Firestore stores products, orders and registered users.',
+    'Cart state lives in Redux Toolkit with redux-persist, so it survives refreshes; React Router v6 protects checkout and order history.',
+    'An admin dashboard at /dashboard adds, edits and deletes products and reviews orders and users.'],
+ c:['React 18','Firebase','Redux Toolkit','Tailwind'],l:[['Source code','https://github.com/SidhTyagi2006/full-stack-ecom-firebase-main']]},
 {n:'04',b:'Vanilla JS',w:'Wall Maria',m:'50 m',t:'Shopping cart',k:'Plain JavaScript, no framework',x:277,y:74,g:'small',
  s:'A clothing store cart built with plain HTML, CSS and JavaScript. Quantities, per-item totals, the cart badge and the total bill survive page refreshes through localStorage.',
- c:['HTML','CSS','JavaScript','localStorage'],l:[['Source code','https://github.com/LOKESH-sys365/shopping-cart']]},
+ h:['Pure HTML, CSS and JavaScript with no framework; products render dynamically from a data array.',
+    'Cart quantities, badge count and total bill persist in localStorage across refreshes and page changes.',
+    'A dedicated cart page handles per-item totals, remove and clear actions, with an empty state that links back to the shop.'],
+ c:['HTML','CSS','JavaScript','localStorage'],l:[['Live demo','https://shopping-cart-one-azure.vercel.app'],['Source code','https://github.com/SidhTyagi2006/shopping-cart']]},
 {n:'05',b:'Game',w:'Wall Maria',m:'50 m',t:'Space Invader',k:'Game logic in Python',x:555,y:405,g:'small',
  s:'An arcade shooter with six descending aliens, collision detection by distance, a live score, sound effects and a game-over screen.',
- c:['Python','Pygame'],l:[['Live demo','https://python-pink-mu.vercel.app'],['Source code','https://github.com/LOKESH-sys365/python']]},
+ h:['Six aliens bounce left and right and descend over time; each hit scores +1 and respawns that alien at a new random position.',
+    'Bullet hits use Euclidean distance; if an alien slips past y > 200, it is game over.',
+    'Arrow keys move the ship and Space fires, with laser, explosion and background audio from Pygame.'],
+ c:['Python','Pygame'],l:[['Source code','https://github.com/SidhTyagi2006/python']]},
 {n:'06',b:'In progress',w:'Wall Maria',m:'50 m',t:'Spendly',k:'Python backend, in progress',x:85,y:235,g:'full',status:'In progress',
  s:'A personal expense tracker. The landing page, registration and login are done. Adding, editing and summarising expenses is being built step by step.',
- c:['Python','Flask','SQLite','Jinja2'],l:[['Source code','https://github.com/LOKESH-sys365/spendly']]},
+ h:['Working today: the landing page with a category breakdown preview, registration and login forms, routing and the navbar.',
+    'In progress: SQLite persistence, session-based auth, add/edit/delete expenses and spending summaries by category and date range.'],
+ c:['Python','Flask','SQLite','Jinja2'],l:[['Source code','https://github.com/SidhTyagi2006/spendly']]},
 {n:'07',b:'AI + 3D',w:'Wall Rose',m:'100 m',t:'Second Brain',k:'Cited AI answers + 3D Next.js frontend',x:446,y:426,g:'ai full',
  s:'A personal knowledge vault. Notes and documents are indexed for search, and every AI answer cites the exact source it came from. A Next.js and React Three Fiber frontend draws the vault as a 3D brain and lights up connected notes one and two hops away. A folder watcher can index new files from Downloads, with strict filtering.',
- c:['Python','Next.js','React Three Fiber','TypeScript','Three.js','watchdog'],l:[['Source code','https://github.com/LOKESH-sys365/second-memory']]},
-{n:'08',b:'AI agents',w:'Wall Rose',m:'100 m',t:'AI Agent City',k:'Next.js app for AI agents',x:194,y:214,g:'ai',
- s:'A Next.js web app built around AI agents, split into app, lib and types layers, with an architecture diagram in the README.',
- c:['Next.js','TypeScript','AI agents'],l:[['Source code','https://github.com/LOKESH-sys365/AI_AGENT_CITY']]},
+ h:['The Sources block is appended by code, not written by the model: each citation carries the file path, chunk, line range or PDF page, SHA-256 and the verbatim excerpt.',
+    'When nothing relevant is found it says so honestly, and if Ollama is unavailable it still shows the exact retrieved passages.',
+    'Phones and coarse-pointer screens skip WebGL for a static 2D canvas; the folder watcher marks vanished files as missing and only removes or archives them when you decide.'],
+ c:['Python','Next.js','React Three Fiber','TypeScript','Three.js','watchdog'],l:[['Source code','https://github.com/SidhTyagi2006/second-memory']]},
+{n:'08',b:'AI agents',w:'Wall Rose',m:'100 m',t:'AI Agent City',k:'Five local agents in a 3D town',x:194,y:214,g:'ai',
+ s:'A folder becomes a small 3D town of five local AI agents: Mayor, Librarian, Professor, Builder and Planner. Click a building, give it a task, and it lists, reads, writes and moves files with real tools while Ollama handles inference on your machine — nothing leaves the folder. The Mayor can delegate multi-step work, MCP tools plug in Google Calendar and GitHub, and an A2A v1.0 endpoint lets other agents call yours.',
+ h:['Each agent has one job: the Mayor routes and delegates, the Librarian sorts files, the Professor builds course notes, the Builder keeps project docs and TODOs, and the Planner runs tasks and your calendar.',
+    'The 3D town is built with React Three Fiber. A tool loop runs list, read, write, make-dir and move, all sandboxed to the city folder; agents cannot delete anything or overwrite on a move.',
+    'One Next.js process hosts the UI, SQLite, an in-process MCP server, weekly scheduled jobs, a Document Studio with BM25 retrieval, and an A2A v1.0 endpoint.'],
+ c:['Next.js','React Three Fiber','TypeScript','Ollama','SQLite','MCP','A2A'],l:[['Source code','https://github.com/SidhTyagi2006/AI_AGENT-CITY']]},
 {n:'09',b:'Simulator',w:'Wall Maria',m:'50 m',t:'DNArchive',k:'DNA storage simulator, Spring Boot + Python',x:445,y:103,g:'full',
  s:'Store a file in simulated DNA. A Python codec encodes bytes into A, C, G and T with Reed-Solomon parity, damages the strand with mutations, indels and lost chunks, then repairs it byte for byte. Spring Boot serves it behind Google sign-in (OIDC with PKCE) and JWTs, with runs saved in MongoDB.',
- c:['Spring Boot 3','React','Python','Reed-Solomon','MongoDB','OAuth2 + JWT'],l:[['Source code','https://github.com/LOKESH-sys365/DNA-Storage']]}];
+ h:['Encode: Reed-Solomon parity (32 bytes per 223-byte block), an XOR keystream for GC balance, then 2 bits per base into A, C, G and T.',
+    'Damage the strand with point mutations, insertions, deletions or lost chunks, then frame re-sync, un-XOR and Reed-Solomon repair bring the file back byte-for-byte.',
+    'Google OIDC with PKCE S256 is exchanged for the app’s own JWT; runs are saved in MongoDB and the API ships with Swagger UI.'],
+ c:['Spring Boot 3','React','Python','Reed-Solomon','MongoDB','OAuth2 + JWT'],l:[['Source code','https://github.com/SidhTyagi2006/DNA-Storage']]}];
 var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /* the map */
@@ -777,7 +946,7 @@ function sel(i){if(i===cur)return;cur=i;var p=P[i];
  pnl.innerHTML='<p class="dist"></p><p class="n"></p><h3></h3><p class="k"></p><p class="d"></p><ul class="chips"></ul><div class="acts"></div>';
  pnl.querySelector('.dist').textContent=p.w+' · '+p.m+' · '+p.b;pnl.querySelector('.n').textContent=p.n;pnl.querySelector('h3').textContent=p.t;pnl.querySelector('.k').textContent=p.k;pnl.querySelector('.d').textContent=p.s;
  var ul=pnl.querySelector('.chips');p.c.forEach(function(x){var li=document.createElement('li');li.className='chip';li.textContent=x;ul.appendChild(li)});
- var ac=pnl.querySelector('.acts');ac.innerHTML=acts(p,i);var d=document.createElement('button');d.type='button';d.className='btn btn-ghost sm';d.textContent='View details';d.addEventListener('click',function(){openDlg(i)});ac.appendChild(d);
+ var ac=pnl.querySelector('.acts');ac.innerHTML=acts(p,i);var d=document.createElement('button');d.type='button';d.className='btn btn-ghost sm';d.textContent='Behind the build';d.setAttribute('aria-label','Behind the build: '+p.t);d.addEventListener('click',function(){openDlg(i)});ac.appendChild(d);
  if(!RM){pnl.classList.remove('sw');void pnl.offsetWidth;pnl.classList.add('sw')}}
 sel(0);
 
@@ -789,23 +958,25 @@ P.forEach(function(p,i){var c=document.createElement('article');c.className='cc 
  var ul=c.querySelector('.chips');p.c.slice(0,4).forEach(function(x){var li=document.createElement('li');li.className='chip';li.textContent=x;ul.appendChild(li)});
  c.querySelector('.meta b').textContent=p.w+' · '+p.m;c.querySelector('.st').textContent=p.status||'';
  var f=c.querySelector('.cc-foot');if(p.l[0]){f.innerHTML='<a class="btn btn-solid sm" href="'+p.l[0][1]+'" target="_blank" rel="noopener">'+p.l[0][0]+' '+ARR+'</a>'}
- var d=document.createElement('button');d.type='button';d.className='btn btn-outline sm';d.textContent='View details';d.addEventListener('click',function(){openDlg(i)});f.appendChild(d);
+ var d=document.createElement('button');d.type='button';d.className='btn btn-outline sm';d.textContent='Behind the build';d.setAttribute('aria-label','Behind the build: '+p.t);d.addEventListener('click',function(){openDlg(i)});f.appendChild(d);
  list.appendChild(c);cards.push(c)});
+var FEAT=[0,1,6,8];
 $('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f'),n=0;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
- cards.forEach(function(c){var ok=f==='all'||c.getAttribute('data-g').split(' ').indexOf(f)>-1;c.classList.toggle('hid',!ok);if(ok)n++});$('cnt').textContent='Showing '+n+' project'+(n===1?'':'s')});
+ cards.forEach(function(c,i){var ok=f==='all'||(f==='feat'?FEAT.indexOf(i)>-1:c.getAttribute('data-g').split(' ').indexOf(f)>-1);c.classList.toggle('hid',!ok);if(ok)n++});$('cnt').textContent='Showing '+n+' project'+(n===1?'':'s')});
 $('lay').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});list.classList.toggle('row',b.getAttribute('data-l')==='row')});
 
 /* dialog */
 var dlg=$('dlg'),dbody=$('dbody');
-function openDlg(i){var p=P[i];dbody.innerHTML=media(i)+'<div class="in"><p class="dist"></p><h3 id="dt"></h3><p class="k" style="font-size:13px;color:var(--sub);margin:0"></p><p class="d"></p><ul class="chips"></ul><div class="acts"></div></div>';
+function openDlg(i){var p=P[i];dbody.innerHTML=media(i)+'<div class="in"><p class="dist"></p><h3 id="dt"></h3><p class="k" style="font-size:13px;color:var(--sub);margin:0"></p><p class="d"></p><div class="bb"><h4>Behind the build</h4><ol></ol></div><h4 class="dlab">Stack</h4><ul class="chips"></ul><div class="acts"></div></div>';
  dbody.querySelector('.dist').textContent=p.w+' · '+p.m;dbody.querySelector('h3').textContent=p.t;dbody.querySelector('.k').textContent=p.k;dbody.querySelector('.d').textContent=p.s;
+ var ol=dbody.querySelector('.bb ol');if(p.h&&p.h.length)p.h.forEach(function(x){var li=document.createElement('li');li.textContent=x;ol.appendChild(li)});else dbody.querySelector('.bb').remove();
  var ul=dbody.querySelector('.chips');p.c.forEach(function(x){var li=document.createElement('li');li.className='chip';li.textContent=x;ul.appendChild(li)});dbody.querySelector('.acts').innerHTML=acts(p,i);
  var mp=document.createElement('button');mp.type='button';mp.className='btn btn-ghost sm';mp.textContent='Show on map';mp.addEventListener('click',function(){dlg.close();sel(i);$('map').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});dbody.querySelector('.acts').appendChild(mp);
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
 $('dx').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
 /* skills: wires shot into the wall */
-var SK=[['Languages',[['Java',[0,1,8]],['JavaScript',[0,2,3]],['TypeScript',[6,7]],['Python',[4,5,6,8]]]],['Backend',[['Spring Boot',[0,1,8]],['Flask',[5]],['Redis',[1]],['WebRTC',[1]],['JWT and OAuth2',[0,8]]]],['Frontend',[['React',[0,2,8]],['Next.js',[6,7]],['Three.js (R3F)',[6]],['Firebase',[2]]]],['Databases',[['MySQL',[0]],['PostgreSQL',[0]],['MongoDB',[8]]]],['AI',[['Ollama',[0,1]],['RAG with pgvector',[0]],['Cited AI answers',[6]]]]];
+var SK=[['Languages',[['Java',[0,1,8]],['JavaScript',[0,2,3]],['TypeScript',[6,7]],['Python',[4,5,6,8]]]],['Backend',[['Spring Boot',[0,1,8]],['Flask',[5]],['Redis',[1]],['WebRTC',[1]],['JWT and OAuth2',[0,8]]]],['Frontend',[['React',[0,2,8]],['Next.js',[6,7]],['Three.js (R3F)',[6]],['Firebase',[2]]]],['Databases',[['MySQL',[0]],['PostgreSQL',[0]],['MongoDB',[8]]]],['AI',[['Ollama',[1,6,7]],['RAG with pgvector',[0]],['Cited AI answers',[6]]]]];
 var sl=$('sl'),wall=$('wall'),wires=$('wires'),wbox=$('wbox'),nodes=[],bricks=[],paths=[],raf,hov=false;
 SK.forEach(function(g){var h=document.createElement('div');h.className='gl';h.textContent=g[0];sl.appendChild(h);
  g[1].forEach(function(s){var b=document.createElement('button');b.type='button';b.className='sn';b.innerHTML='<span></span><i></i>';b.firstChild.textContent=s[0];b._p=s[1];b._t=s[0];sl.appendChild(b);nodes.push(b)})});
@@ -851,6 +1022,17 @@ function upd(){tick=false;var y=scrollY,max=document.documentElement.scrollHeigh
  var lr=log.getBoundingClientRect(),fl=Math.max(0,Math.min(lr.height,innerHeight*.6-lr.top));lf.style.height=fl+'px';steps.forEach(function(s){s.classList.toggle('in',s.offsetTop+10<fl)})}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+
+/* mobile menu */
+var nb=$('nb'),navEl=$('nav');
+function mnav(open){hd.classList.toggle('menu',open);if(nb){nb.setAttribute('aria-expanded',open?'true':'false');nb.setAttribute('aria-label',open?'Close menu':'Open menu')}}
+if(nb){
+ nb.addEventListener('click',function(){mnav(!hd.classList.contains('menu'))});
+ navEl.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))mnav(false)});
+ document.addEventListener('click',function(e){if(hd.classList.contains('menu')&&!hd.contains(e.target))mnav(false)});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&hd.classList.contains('menu')){mnav(false);nb.focus()}});
+ addEventListener('resize',function(){if(innerWidth>760&&hd.classList.contains('menu'))mnav(false)});
+}
 
 /* hero scene: mouse parallax */
 var scene=$('scene'),lyr=[].slice.call(scene.querySelectorAll('.lyr'));
@@ -925,6 +1107,7 @@ requestAnimationFrame(bloop);
 /* blood ui console: two-way bridge between the Wasm island and this page */
 var bloodFrameEl=$('bloodFrame'),bloodNoteEl=$('bloodNote'),bloodSynced=false,bloodApplying=false,bloodTimer=0;
 function bloodShowNote(msg){if(!bloodNoteEl)return;bloodNoteEl.textContent=msg;bloodNoteEl.hidden=false;if(bloodFrameEl)bloodFrameEl.hidden=true}
+function bloodClearNote(){if(bloodNoteEl)bloodNoteEl.hidden=true;if(bloodFrameEl)bloodFrameEl.hidden=false}
 function bloodPush(){if(!bloodSynced||bloodApplying||!bloodFrameEl||!bloodFrameEl.contentWindow)return;
  bloodFrameEl.contentWindow.postMessage({type:'blood-console-set',reg:curReg,light:root.getAttribute('data-theme')==='light',flipped:badge.classList.contains('flip')},'*')}
 if(bloodFrameEl){
@@ -933,7 +1116,7 @@ if(bloodFrameEl){
   bloodFrameEl.addEventListener('load',function(){bloodSynced=false});
   addEventListener('message',function(e){
    if(e.source!==bloodFrameEl.contentWindow)return;var d=e.data;if(!d||typeof d!=='object')return;
-   if(d.type==='blood-console-ready'){bloodSynced=true;clearTimeout(bloodTimer);bloodPush();return}
+   if(d.type==='blood-console-ready'){bloodSynced=true;clearTimeout(bloodTimer);bloodClearNote();bloodPush();return}
    if(d.type!=='blood-console'||!bloodSynced)return;
    if(typeof d.reg!=='number'||d.reg<0||d.reg>=REG.length)return;
    bloodApplying=true;try{
@@ -943,7 +1126,7 @@ if(bloodFrameEl){
    }finally{bloodApplying=false}
   });
   bloodFrameEl.src=bloodFrameEl.getAttribute('data-src');
-  bloodTimer=setTimeout(function(){if(!bloodSynced)bloodShowNote('The Blood UI console could not connect. Check that the /blood/ folder (surface.wasm, ui.wgsl and the host modules) is served next to this page over http://localhost, then reload.')},9000)
+  bloodTimer=setTimeout(function(){if(!bloodSynced)bloodShowNote('The Blood UI console could not connect. Check that the /blood/ folder (surface.wasm, ui.wgsl and the host modules) is served next to this page over http://localhost, then reload.')},12000)
  }
 }
 })();
@@ -951,7 +1134,7 @@ if(bloodFrameEl){
 <script>
 /* github contribution wall */
 (function(){
-var USER='LOKESH-sys365',API='https://github-contributions-api.jogruber.de/v4/'+USER+'?y=last';
+var USER='SidhTyagi2006',API='https://github-contributions-api.jogruber.de/v4/'+USER+'?y=last';
 var G=document.getElementById('ghG'),M=document.getElementById('ghM'),S=document.getElementById('ghS'),T=document.getElementById('ghT'),SC=document.getElementById('ghSc'),box=document.getElementById('gh');
 if(!G)return;
 var SNAP_NZ={'2026-09-30':[1,1],'2026-10-01':[2,1],'2026-10-07':[4,1],'2026-10-11':[2,1],'2026-10-18':[1,1],'2026-10-19':[1,1],'2026-10-25':[2,1],'2026-10-27':[1,1],'2026-10-28':[9,3],'2026-11-16':[1,1],'2026-11-17':[2,1],'2026-11-20':[16,4],'2026-11-28':[2,1],'2026-12-09':[2,1],'2026-12-10':[3,1]};
@@ -988,3 +1171,4 @@ fetch(API).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
  </script>
 </body>
 </html>
+
